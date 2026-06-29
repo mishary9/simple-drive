@@ -1,0 +1,12 @@
+module Storage
+  class FtpStorage < BaseStorage
+    def initialize: () -> void
+    def write: (String key, String data) -> void
+    def read: (String key) -> String
+    def exists?: (String key) -> bool
+
+    private
+
+    def ftp_connect: () { (Net::FTP ftp) -> untyped } -> untyped
+  end
+end

@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  username: alice
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+two:
+  username: bob
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+mishary:
+  username: Mishary
+  password_digest: <%= BCrypt::Password.create("password123") %>

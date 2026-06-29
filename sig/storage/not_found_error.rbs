@@ -1,0 +1,5 @@
+module Storage
+  class NotFoundError < StandardError
+    def initialize: (String key) -> void
+  end
+end

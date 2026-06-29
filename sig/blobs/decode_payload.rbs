@@ -1,0 +1,8 @@
+module Blobs
+  module DecodePayload
+    class InvalidBase64Data < StandardError
+    end
+
+    def self.call!: (String encoded_data) -> String
+  end
+end

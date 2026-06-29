@@ -1,0 +1,13 @@
+module Aws
+  class S3Client
+    def initialize: () -> void
+    def upload_file: (String key, String data) -> bool
+    def fetch_file: (String key) -> String?
+    def file_exists?: (String key) -> bool
+
+    private
+
+    def normalize_path: (String key) -> String
+    def http_request: (URI::HTTPS uri, Net::HTTPRequest req) -> Net::HTTPResponse
+  end
+end

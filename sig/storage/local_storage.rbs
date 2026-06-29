@@ -1,0 +1,12 @@
+module Storage
+  class LocalStorage < BaseStorage
+    def initialize: (String | Pathname base_path) -> void
+    def write: (String key, String data) -> void
+    def read: (String key) -> String
+    def exists?: (String key) -> bool
+
+    private
+
+    def path_for: (String key) -> Pathname
+  end
+end

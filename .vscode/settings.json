@@ -1,0 +1,13 @@
+{
+  "cSpell.words": [
+    "binread",
+    "binwrite",
+    "bytesize",
+    "FTPPermError",
+    "retrbinary",
+    "storbinary",
+    "strict_decode64",
+    "strict_encode64"
+  ],
+  "rubyLsp.useBundler": true
+}

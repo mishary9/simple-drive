@@ -1,0 +1,7 @@
+module Storage
+  class BaseStorage
+    def write: (String id, String data) -> void
+    def read: (String id) -> String
+    def exists?: (String id) -> bool
+  end
+end

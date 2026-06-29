@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: simple_drive_development
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ftp:
+    image: delfer/alpine-ftp-server
+    ports:
+      - "21:21"
+      - "21000-21010:21000-21010"
+    environment:
+      USERS: "ftpuser|ftppassword|/ftp/files"
+      ADDRESS: localhost # address the server tells clients to connect to for data
+      MIN_PORT: 21000 # passive data port range — must match published ports above
+      MAX_PORT: 21010
+    volumes:
+      - ftp_data:/ftp/files
+
+volumes:
+  postgres_data:
+  ftp_data:

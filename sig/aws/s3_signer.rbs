@@ -1,0 +1,21 @@
+module Aws
+  class S3Signer
+    ALGORITHM: String
+    SERVICE: String
+
+    def initialize: (String access_key, String secret_key, String region) -> void
+    def sign: (
+      String method,
+      String host,
+      String path,
+      String payload,
+      ?String query,
+      ?Time datetime
+    ) -> Hash[String, String]
+
+    private
+
+    def encode_path: (String path) -> String
+    def derive_signing_key: (String date_stamp) -> String
+  end
+end
