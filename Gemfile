@@ -57,6 +57,6 @@ group :development, :test do
   gem "dotenv-rails"
 end
 
-gem "jwt", "~> 3.2"
+gem "jwt", "~> 3.3"
 
 gem "net-ftp"
